@@ -188,6 +188,39 @@ function AdSenseInArticleUnit() {
   )
 }
 
+function AdSenseMobileUnit() {
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 767px)')
+    const initializeMobileAd = () => {
+      if (!mediaQuery.matches) return
+      try {
+        ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+      } catch (error) {
+        console.error('AdSense mobile unit initialization failed:', error)
+      }
+    }
+
+    initializeMobileAd()
+    mediaQuery.addEventListener?.('change', initializeMobileAd)
+    return () => mediaQuery.removeEventListener?.('change', initializeMobileAd)
+  }, [])
+
+  return (
+    <section className="my-6 block w-full px-3 md:hidden" aria-label="إعلان مخصص للهواتف">
+      <div className="mx-auto w-full max-w-xl overflow-hidden rounded-xl bg-white p-2">
+        <ins
+          className="adsbygoogle"
+          style={{ display: 'block' }}
+          data-ad-format="fluid"
+          data-ad-layout-key="-fh-1b-3f-4k+to"
+          data-ad-client="ca-pub-1562512316677578"
+          data-ad-slot="7171470352"
+        />
+      </div>
+    </section>
+  )
+}
+
 export function PublicHome() {
   return (
     <div dir="rtl" className="min-h-screen bg-slate-50 text-slate-950">
@@ -213,6 +246,7 @@ export function PublicHome() {
 
         <TrustStrip />
         <AdSenseDisplayUnit />
+        <AdSenseMobileUnit />
 
         <section className="mx-auto max-w-7xl px-4 py-12 md:px-8" aria-labelledby="search-intent-paths">
           <div className="max-w-4xl">

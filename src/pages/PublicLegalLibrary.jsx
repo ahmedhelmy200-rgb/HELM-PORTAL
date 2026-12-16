@@ -10,6 +10,9 @@ function PublicLibraryAdUnits() {
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({})
       ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+      if (window.matchMedia('(max-width: 767px)').matches) {
+        ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+      }
     } catch (error) {
       console.error('AdSense public library initialization failed:', error)
     }
@@ -22,6 +25,9 @@ function PublicLibraryAdUnits() {
       </div>
       <div className="mx-auto w-full max-w-5xl rounded-xl border border-slate-200 bg-white p-3">
         <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-format="autorelaxed" data-ad-client="ca-pub-1562512316677578" data-ad-slot="7475877639" />
+      </div>
+      <div className="mx-auto block w-full max-w-xl rounded-xl bg-white p-2 md:hidden">
+        <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-format="fluid" data-ad-layout-key="-fh-1b-3f-4k+to" data-ad-client="ca-pub-1562512316677578" data-ad-slot="7171470352" />
       </div>
     </section>
   )

@@ -163,6 +163,31 @@ function AdSenseDisplayUnit() {
   )
 }
 
+function AdSenseInArticleUnit() {
+  useEffect(() => {
+    try {
+      ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+    } catch (error) {
+      console.error('AdSense in-article unit initialization failed:', error)
+    }
+  }, [])
+
+  return (
+    <section className="mx-auto my-8 max-w-7xl px-4 md:px-8" aria-label="إعلان ضمن المحتوى">
+      <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl border border-slate-200 bg-white p-3">
+        <ins
+          className="adsbygoogle"
+          style={{ display: 'block', textAlign: 'center' }}
+          data-ad-layout="in-article"
+          data-ad-format="fluid"
+          data-ad-client="ca-pub-1562512316677578"
+          data-ad-slot="9195144252"
+        />
+      </div>
+    </section>
+  )
+}
+
 export function PublicHome() {
   return (
     <div dir="rtl" className="min-h-screen bg-slate-50 text-slate-950">
@@ -212,6 +237,8 @@ export function PublicHome() {
             ))}
           </div>
         </section>
+
+        <AdSenseInArticleUnit />
 
         <section className="mx-auto max-w-7xl px-4 py-14 md:px-8">
           <div className="max-w-3xl">

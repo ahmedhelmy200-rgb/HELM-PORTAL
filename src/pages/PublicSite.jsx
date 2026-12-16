@@ -62,6 +62,9 @@ function AdSensePublicPageUnits() {
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({})
       ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+      if (window.matchMedia('(max-width: 767px)').matches) {
+        ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+      }
     } catch (error) {
       console.error('AdSense public page initialization failed:', error)
     }
@@ -74,6 +77,9 @@ function AdSensePublicPageUnits() {
       </div>
       <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl border border-slate-200 bg-white p-3">
         <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-format="autorelaxed" data-ad-client="ca-pub-1562512316677578" data-ad-slot="7475877639" />
+      </div>
+      <div className="mx-auto block w-full max-w-xl overflow-hidden rounded-xl bg-white p-2 md:hidden">
+        <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-format="fluid" data-ad-layout-key="-fh-1b-3f-4k+to" data-ad-client="ca-pub-1562512316677578" data-ad-slot="7171470352" />
       </div>
     </section>
   )
@@ -157,7 +163,6 @@ function AdSenseDisplayUnit() {
   useEffect(() => {
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({})
-      ;(window.adsbygoogle = window.adsbygoogle || []).push({})
     } catch (error) {
       console.error('AdSense unit initialization failed:', error)
     }
@@ -173,15 +178,6 @@ function AdSenseDisplayUnit() {
           data-ad-layout-key="-g2+f-h-50+aq"
           data-ad-client="ca-pub-1562512316677578"
           data-ad-slot="3728204315"
-        />
-      </div>
-      <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl border border-slate-200 bg-white p-3">
-        <ins
-          className="adsbygoogle"
-          style={{ display: 'block' }}
-          data-ad-format="autorelaxed"
-          data-ad-client="ca-pub-1562512316677578"
-          data-ad-slot="7475877639"
         />
       </div>
     </section>
@@ -271,7 +267,6 @@ export function PublicHome() {
 
         <TrustStrip />
         <AdSenseDisplayUnit />
-        <AdSenseMobileUnit />
 
         <section className="mx-auto max-w-7xl px-4 py-12 md:px-8" aria-labelledby="search-intent-paths">
           <div className="max-w-4xl">

@@ -132,13 +132,14 @@ function AdSenseDisplayUnit() {
   useEffect(() => {
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({})
+      ;(window.adsbygoogle = window.adsbygoogle || []).push({})
     } catch (error) {
       console.error('AdSense unit initialization failed:', error)
     }
   }, [])
 
   return (
-    <section className="mx-auto my-8 max-w-7xl px-4 md:px-8" aria-label="مساحة إعلانية">
+    <section className="mx-auto my-8 max-w-7xl space-y-6 px-4 md:px-8" aria-label="مساحات إعلانية">
       <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl border border-slate-200 bg-white p-3">
         <ins
           className="adsbygoogle"
@@ -147,6 +148,15 @@ function AdSenseDisplayUnit() {
           data-ad-layout-key="-g2+f-h-50+aq"
           data-ad-client="ca-pub-1562512316677578"
           data-ad-slot="3728204315"
+        />
+      </div>
+      <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl border border-slate-200 bg-white p-3">
+        <ins
+          className="adsbygoogle"
+          style={{ display: 'block' }}
+          data-ad-format="autorelaxed"
+          data-ad-client="ca-pub-1562512316677578"
+          data-ad-slot="7475877639"
         />
       </div>
     </section>

@@ -57,11 +57,34 @@ const SERVICES = [
   { icon: Briefcase, title: 'عمل وعقود', text: 'مراجعة علاقة العمل والعقود والمستحقات والمراسلات المرتبطة بها.' },
 ]
 
+function AdSensePublicPageUnits() {
+  useEffect(() => {
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({})
+      ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+    } catch (error) {
+      console.error('AdSense public page initialization failed:', error)
+    }
+  }, [])
+
+  return (
+    <section className="mx-auto my-6 max-w-7xl space-y-5 px-4 md:px-8" aria-label="مساحات إعلانية">
+      <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl border border-slate-200 bg-white p-3">
+        <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-format="fluid" data-ad-layout-key="-gw-3+1f-3d+2z" data-ad-client="ca-pub-1562512316677578" data-ad-slot="4674454475" />
+      </div>
+      <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl border border-slate-200 bg-white p-3">
+        <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-format="autorelaxed" data-ad-client="ca-pub-1562512316677578" data-ad-slot="7475877639" />
+      </div>
+    </section>
+  )
+}
+
 function PublicHeader() {
   const { appPublicSettings } = useAuth()
   const officeName = appPublicSettings?.office_name || 'أحمد حلمي للاستشارات القانونية'
   const officeLogo = appPublicSettings?.logo_url || null
   return (
+    <>
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 md:px-8">
         <Link to="/" aria-label="الرئيسية">
@@ -77,6 +100,8 @@ function PublicHeader() {
         </nav>
       </div>
     </header>
+    <AdSensePublicPageUnits />
+    </>
   )
 }
 

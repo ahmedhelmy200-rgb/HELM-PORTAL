@@ -5,6 +5,28 @@ import { PUBLIC_LEGAL_LIBRARY, PUBLIC_LEGAL_NOTICE } from '@/lib/publicLegalLibr
 import OfficeBrandMark from '@/components/helm/OfficeBrandMark'
 import { useAuth } from '@/lib/AuthContext'
 
+function PublicLibraryAdUnits() {
+  useEffect(() => {
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({})
+      ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+    } catch (error) {
+      console.error('AdSense public library initialization failed:', error)
+    }
+  }, [])
+
+  return (
+    <section className="mx-auto my-6 max-w-7xl space-y-5 px-4 md:px-8" aria-label="مساحات إعلانية">
+      <div className="mx-auto w-full max-w-5xl rounded-xl border border-slate-200 bg-white p-3">
+        <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-format="fluid" data-ad-layout-key="-gw-3+1f-3d+2z" data-ad-client="ca-pub-1562512316677578" data-ad-slot="4674454475" />
+      </div>
+      <div className="mx-auto w-full max-w-5xl rounded-xl border border-slate-200 bg-white p-3">
+        <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-format="autorelaxed" data-ad-client="ca-pub-1562512316677578" data-ad-slot="7475877639" />
+      </div>
+    </section>
+  )
+}
+
 const CATEGORY_ICONS = [BookOpen, Gavel, FileText, Landmark, FolderArchive, ShieldCheck]
 
 // Only link to published, public-facing articles. Internal case and accounting routes are excluded.
@@ -124,6 +146,7 @@ export default function PublicLegalLibrary() {
           </div>
         </div>
       </header>
+      <PublicLibraryAdUnits />
 
       <main className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10">
         <section className="rounded-[32px] bg-white p-6 shadow-sm md:p-8">

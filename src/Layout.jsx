@@ -314,7 +314,7 @@ export default function Layout({ children, currentPageName }) {
   const SidebarFooter = () => {
     const ThemeIcon = themeMeta.icon
     return (
-      <div className="p-3 border-t border-white/10 space-y-2">
+      <div className="shrink-0 p-3 border-t border-white/10 space-y-2">
         <div className="grid grid-cols-2 gap-2 md:hidden">
           <button onClick={handleThemeToggle} className="control-chip" title="تبديل الثيم"><ThemeIcon className="h-4 w-4" /><span>{themeMeta.label}</span></button>
           <button onClick={handleSoundToggle} className="control-chip">{soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}<span>{soundEnabled ? "الصوت" : "صامت"}</span></button>
@@ -329,7 +329,7 @@ export default function Layout({ children, currentPageName }) {
               <div className="h-9 w-9 rounded-xl bg-white/10 flex items-center justify-center ring-1 ring-white/10"><Landmark className="h-4 w-4 text-white" /></div>
               <div className="min-w-0"><p className="text-white text-xs font-semibold truncate">{user.full_name || user.email}</p><p className="text-white/55 text-[11px] truncate">{roleLabel(user.role)}</p></div>
             </div>
-            <button onClick={() => { playUiTone("nav", soundEnabled); base44.auth.logout(); }} className="logout-link"><LogOut className="h-3.5 w-3.5" /> تسجيل خروج</button>
+            <button type="button" onClick={() => { playUiTone("nav", soundEnabled); base44.auth.logout(); }} className="logout-link mt-2 w-full justify-center" aria-label="تسجيل الخروج"><LogOut className="h-3.5 w-3.5" /> تسجيل الخروج</button>
           </div>
         )}
       </div>
@@ -371,7 +371,23 @@ export default function Layout({ children, currentPageName }) {
 
       <aside className="hidden md:flex flex-col w-64 sidebar-shell h-screen fixed right-0 top-0 z-40" onWheelCapture={(event) => handleSidebarWheel(event, desktopSidebarScrollRef)}>
         <div className="flex items-center gap-3 px-5 py-5 border-b border-white/8"><LogoMark /><div className="min-w-0"><h1 className="text-white font-bold text-sm leading-tight truncate">HELM Portal</h1><p className="text-white/55 text-xs leading-tight">{roleSubtitle(user?.role)}</p></div></div>
-        <nav ref={desktopSidebarScrollRef} className="sidebar-scroll flex-1 min-h-0 p-3 space-y-1.5 overflow-y-auto overflow-x-hidden">{navItems.map((item) => <NavLink key={item.page} item={item} />)}</nav>
+        <nav ref={desktopSidebarScrollRef} className="sidebar-scroll flex-1 min-h-0 p-3 space-y-1.5 overflow-y-auto overflow-x-hidden">{navItems.map((item) => (
+              <React.Fragment key={item.page}>
+                <NavLink item={item} />
+                {item.page === 'Settings' && (user?.role === 'admin' || user?.is_operations_manager === true) && (
+                  <Link
+                    to={createPageUrl('UserActivity')}
+                    onClick={() => playUiTone("nav", soundEnabled)}
+                    className={cn("sidebar-nav-item mr-5 text-[12px]", currentPageName === 'UserActivity' && "sidebar-nav-item-active")}
+                    title="سجل أعمال المستخدمين"
+                  >
+                    <span className="sidebar-nav-icon"><Users className="h-4 w-4 shrink-0" /></span>
+                    <span className="truncate">سجل أعمال المستخدمين</span>
+                    {currentPageName === 'UserActivity' && <span className="sidebar-active-dot" />}
+                  </Link>
+                )}
+              </React.Fragment>
+            ))}</nav>
         <SidebarFooter />
       </aside>
 
@@ -388,7 +404,23 @@ export default function Layout({ children, currentPageName }) {
           <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
           <div className="relative w-72 sidebar-shell h-full mr-auto shadow-2xl flex flex-col">
             <div className="flex items-center justify-between px-5 py-5 border-b border-white/10"><div className="flex items-center gap-2 min-w-0"><LogoMark compact /><span className="text-white font-bold text-sm truncate">HELM Portal</span></div><button onClick={() => setSidebarOpen(false)} className="icon-glass-btn"><X className="h-5 w-5 text-white/80" /></button></div>
-            <nav ref={mobileSidebarScrollRef} className="sidebar-scroll flex-1 min-h-0 p-3 space-y-1.5 overflow-y-auto overflow-x-hidden">{navItems.map((item) => <NavLink key={item.page} item={item} mobile />)}</nav>
+            <nav ref={mobileSidebarScrollRef} className="sidebar-scroll flex-1 min-h-0 p-3 space-y-1.5 overflow-y-auto overflow-x-hidden">{navItems.map((item) => (
+              <React.Fragment key={item.page}>
+                <NavLink item={item} mobile />
+                {item.page === 'Settings' && (user?.role === 'admin' || user?.is_operations_manager === true) && (
+                  <Link
+                    to={createPageUrl('UserActivity')}
+                    onClick={() => { playUiTone("nav", soundEnabled); setSidebarOpen(false) }}
+                    className={cn("sidebar-nav-item mr-5 text-[12px]", currentPageName === 'UserActivity' && "sidebar-nav-item-active")}
+                    title="سجل أعمال المستخدمين"
+                  >
+                    <span className="sidebar-nav-icon"><Users className="h-4 w-4 shrink-0" /></span>
+                    <span className="truncate">سجل أعمال المستخدمين</span>
+                    {currentPageName === 'UserActivity' && <span className="sidebar-active-dot" />}
+                  </Link>
+                )}
+              </React.Fragment>
+            ))}</nav>
             <SidebarFooter />
           </div>
         </div>

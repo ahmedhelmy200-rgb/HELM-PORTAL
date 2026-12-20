@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { pagesConfig } from './pages.config'
-import { BrowserRouter as Router, Route, Routes, Navigate, Link } from 'react-router-dom'
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom'
 import PageNotFound from './PageNotFound'
 import { AuthProvider, useAuth } from '@/lib/AuthContext'
 import ClientOnboarding from './pages/ClientOnboarding'
@@ -78,21 +78,6 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ? <Suspense fall
 
 function RealtimeBridge() { useEffect(() => { const stop = base44.realtime.subscribe(); return stop }, []); return null }
 
-function OperationsQuickAccess({ user }) {
-  const operationsManager = isOperationsManager(user)
-  if (!operationsManager && user?.role !== 'admin') return null
-  return (
-    <Link
-      to={createPageUrl('UserActivity')}
-      className="fixed bottom-24 left-4 z-[90] flex items-center gap-2 rounded-2xl border border-amber-300/30 bg-slate-950/95 px-4 py-3 text-sm font-black text-white shadow-2xl backdrop-blur hover:bg-slate-900 md:bottom-6"
-      title="سجل أعمال المستخدمين"
-    >
-      {operationsManager && <span className="rounded-lg bg-amber-400 px-2 py-1 text-[11px] font-black text-slate-950">مدير عام</span>}
-      <span>سجل أعمال المستخدمين</span>
-    </Link>
-  )
-}
-
 function OnboardingRoute() {
   const { user, isAuthenticated } = useAuth()
   if (!isAuthenticated) return <Navigate to="/" replace />
@@ -159,7 +144,6 @@ const AuthenticatedApp = () => {
         <Route path="*" element={<PageNotFound />} />
       </Routes>
       <MobilePriorityDock />
-      <OperationsQuickAccess user={user} />
     </>
   )
 }

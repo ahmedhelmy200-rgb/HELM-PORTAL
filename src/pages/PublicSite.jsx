@@ -106,7 +106,6 @@ function PublicHeader() {
         </nav>
       </div>
     </header>
-    <AdSensePublicPageUnits />
     </>
   )
 }

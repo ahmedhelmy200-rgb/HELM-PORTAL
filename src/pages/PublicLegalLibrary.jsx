@@ -5,33 +5,7 @@ import { PUBLIC_LEGAL_LIBRARY, PUBLIC_LEGAL_NOTICE } from '@/lib/publicLegalLibr
 import OfficeBrandMark from '@/components/helm/OfficeBrandMark'
 import { useAuth } from '@/lib/AuthContext'
 
-function PublicLibraryAdUnits() {
-  useEffect(() => {
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({})
-      ;(window.adsbygoogle = window.adsbygoogle || []).push({})
-      if (window.matchMedia('(max-width: 767px)').matches) {
-        ;(window.adsbygoogle = window.adsbygoogle || []).push({})
-      }
-    } catch (error) {
-      console.error('AdSense public library initialization failed:', error)
-    }
-  }, [])
 
-  return (
-    <section className="mx-auto my-6 max-w-7xl space-y-5 px-4 md:px-8" aria-label="مساحات إعلانية">
-      <div className="mx-auto w-full max-w-5xl rounded-xl border border-slate-200 bg-white p-3">
-        <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-format="fluid" data-ad-layout-key="-gw-3+1f-3d+2z" data-ad-client="ca-pub-1562512316677578" data-ad-slot="4674454475" />
-      </div>
-      <div className="mx-auto w-full max-w-5xl rounded-xl border border-slate-200 bg-white p-3">
-        <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-format="autorelaxed" data-ad-client="ca-pub-1562512316677578" data-ad-slot="7475877639" />
-      </div>
-      <div className="mx-auto block w-full max-w-xl rounded-xl bg-white p-2 md:hidden">
-        <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-format="fluid" data-ad-layout-key="-fh-1b-3f-4k+to" data-ad-client="ca-pub-1562512316677578" data-ad-slot="7171470352" />
-      </div>
-    </section>
-  )
-}
 
 const CATEGORY_ICONS = [BookOpen, Gavel, FileText, Landmark, FolderArchive, ShieldCheck]
 
@@ -152,7 +126,6 @@ export default function PublicLegalLibrary() {
           </div>
         </div>
       </header>
-      <PublicLibraryAdUnits />
 
       <main className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10">
         <section className="rounded-[32px] bg-white p-6 shadow-sm md:p-8">
@@ -215,7 +188,7 @@ export default function PublicLegalLibrary() {
         </div>
 
         <section className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((item, index) => <LibraryCard key={item.id} item={item} index={index} />)}
+          {filtered.slice(0, 6).map((item, index) => <LibraryCard key={item.id} item={item} index={index} />)}
           {filtered.length === 0 && (
             <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center md:col-span-2 xl:col-span-3">
               <AlertTriangle className="mx-auto h-10 w-10 text-amber-700" />
@@ -224,6 +197,12 @@ export default function PublicLegalLibrary() {
             </div>
           )}
         </section>
+        {filtered.length > 6 && <PublicLibraryAdUnits />}
+        {filtered.length > 6 && (
+          <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-label="بقية الموضوعات القانونية">
+            {filtered.slice(6).map((item, index) => <LibraryCard key={item.id} item={item} index={index + 6} />)}
+          </section>
+        )}
 
         <section className="mt-8 rounded-[28px] bg-blue-950 p-6 text-white md:p-7">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">

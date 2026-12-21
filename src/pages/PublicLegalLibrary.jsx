@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, Search, ShieldCheck, LogIn, FileText, Gavel, Landmark, FolderArchive, AlertTriangle, CheckCircle2 } from 'lucide-react'
+import { ArrowRight, BookOpen, Search, ShieldCheck, LogIn, FileText, Gavel, Landmark, FolderArchive, AlertTriangle, CheckCircle2, Mail } from 'lucide-react'
 import { PUBLIC_LEGAL_LIBRARY, PUBLIC_LEGAL_NOTICE } from '@/lib/publicLegalLibrary'
 import OfficeBrandMark from '@/components/helm/OfficeBrandMark'
 import { useAuth } from '@/lib/AuthContext'
@@ -217,14 +217,19 @@ export default function PublicLegalLibrary() {
         </section>
       </main>
 
-      <footer className="mt-12 border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-7 text-sm text-slate-700 md:flex-row md:items-center md:justify-between md:px-8">
-          <p>المكتبة للتوعية العامة. تُراجع المواعيد والإجراءات وفق النصوص النافذة والجهة القضائية المختصة.</p>
-          <nav className="flex flex-wrap gap-x-5 gap-y-2 font-bold" aria-label="روابط المكتبة القانونية">
-            <a className="text-blue-900 underline underline-offset-4" href="https://uaelegislation.gov.ae/ar/" target="_blank" rel="noopener noreferrer">تشريعات الإمارات الرسمية</a>
-            <Link to="/editorial-policy" className="hover:underline">سياسة التحرير</Link>
-            <Link to="/privacy" className="hover:underline">الخصوصية</Link>
-            <Link to="/terms" className="hover:underline">شروط الاستخدام</Link>
+      <footer className="mt-12 border-t-4 border-amber-400 bg-[#07162f] text-slate-300">
+        <div className="mx-auto grid max-w-7xl gap-5 px-4 py-8 text-sm md:grid-cols-[1fr,auto] md:items-center md:px-8">
+          <div>
+            <p className="font-bold text-white">المكتبة القانونية العامة — HELM Legal</p>
+            <p className="mt-2 leading-7 text-slate-400">المكتبة للتوعية العامة. تُراجع المواعيد والإجراءات وفق النصوص النافذة والجهة القضائية المختصة.</p>
+            <a href="mailto:ahmedhelmy200@gmail.com" dir="ltr" className="mt-3 inline-flex items-center gap-2 text-sm font-black text-amber-200 hover:text-amber-100"><Mail className="h-4 w-4" /> AHMEDHELMY200@GMAIL.COM</a>
+          </div>
+          <nav className="flex flex-wrap gap-x-5 gap-y-2 font-bold text-slate-300" aria-label="روابط المكتبة القانونية">
+            <a className="hover:text-amber-200 hover:underline" href="https://uaelegislation.gov.ae/ar/" target="_blank" rel="noopener noreferrer">تشريعات الإمارات الرسمية</a>
+            <Link to="/editorial-policy" className="hover:text-amber-200 hover:underline">سياسة التحرير</Link>
+            <Link to="/privacy" className="hover:text-amber-200 hover:underline">الخصوصية</Link>
+            <Link to="/terms" className="hover:text-amber-200 hover:underline">شروط الاستخدام</Link>
+            <Link to="/contact" className="hover:text-amber-200 hover:underline">التواصل</Link>
           </nav>
         </div>
       </footer>

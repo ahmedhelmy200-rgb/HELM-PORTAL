@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { BookOpen, Briefcase, FileText, Gavel, Landmark, LockKeyhole, Scale, ShieldCheck } from 'lucide-react'
+import { BookOpen, Briefcase, FileText, Gavel, Landmark, LockKeyhole, Mail, Scale, ShieldCheck } from 'lucide-react'
 import OfficeBrandMark from '@/components/helm/OfficeBrandMark'
 import { useAuth } from '@/lib/AuthContext'
 
@@ -91,12 +91,12 @@ function PublicHeader() {
   const officeLogo = appPublicSettings?.logo_url || null
   return (
     <>
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 md:px-8">
+    <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 shadow-sm backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 md:px-8">
         <Link to="/" aria-label="الرئيسية">
           <OfficeBrandMark logoUrl={officeLogo} officeName={officeName} subtitle="HELM Legal Consultancy" compact tone="dark" />
         </Link>
-        <nav className="flex flex-wrap items-center gap-2 text-sm font-black text-slate-700" aria-label="التنقل العام">
+        <nav className="flex flex-wrap items-center gap-1.5 text-sm font-black text-slate-700" aria-label="التنقل العام">
           <Link className="rounded-xl px-3 py-2 hover:bg-slate-100" to="/about">عن المكتب</Link>
           <a className="rounded-xl px-3 py-2 hover:bg-slate-100" href="/legal-services-uae">الاستشارات القانونية</a>
           <Link className="rounded-xl px-3 py-2 hover:bg-slate-100" to="/PublicLegalLibrary">المكتبة القانونية</Link>
@@ -112,10 +112,10 @@ function PublicHeader() {
 
 function PublicFooter() {
   return (
-    <footer className="mt-14 border-t border-slate-200 bg-slate-950 text-slate-300">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-[1.3fr,1fr,1fr] md:px-8">
+    <footer className="mt-14 border-t-4 border-amber-400 bg-[#07162f] text-slate-300">
+      <div className="mx-auto grid max-w-7xl gap-9 px-4 py-12 md:grid-cols-[1.35fr,1fr,1fr,1.15fr] md:px-8">
         <div>
-          <p className="text-lg font-black text-white">HELM Legal Consultancy</p>
+          <p className="text-xl font-black tracking-wide text-white">HELM Legal Consultancy</p>
           <p className="mt-3 max-w-xl text-sm leading-7">محتوى قانوني توعوي وخدمات استشارية قانونية. لا تُعد المعلومات المنشورة رأيًا قانونيًا خاصًا بملف بعينه دون مراجعة الوقائع والمستندات.</p>
         </div>
         <div>
@@ -136,8 +136,15 @@ function PublicFooter() {
             <Link to="/portal">بوابة الموكلين</Link>
           </div>
         </div>
+        <div>
+          <p className="font-black text-white">بيانات التواصل</p>
+          <a href="mailto:ahmedhelmy200@gmail.com" dir="ltr" className="mt-3 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm font-bold text-amber-200 transition hover:border-amber-300 hover:bg-white/10">
+            <Mail className="h-4 w-4" /> AHMEDHELMY200@GMAIL.COM
+          </a>
+          <p className="mt-3 text-xs leading-6 text-slate-400">للاستفسارات العامة. يرجى عدم إرسال مستندات سرية أو بيانات حساسة عبر البريد العام.</p>
+        </div>
       </div>
-      <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-slate-400">© HELM Legal Consultancy — دولة الإمارات العربية المتحدة</div>
+      <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-slate-400">© 2026 HELM Legal Consultancy — جميع الحقوق محفوظة — دولة الإمارات العربية المتحدة</div>
     </footer>
   )
 }
@@ -251,29 +258,44 @@ export function PublicHome() {
       />
       <PublicHeader />
       <main>
-        <section className="bg-[radial-gradient(circle_at_15%_10%,rgba(30,64,175,.22),transparent_34%),linear-gradient(135deg,#020617,#102a56_60%,#07152e)] text-white">
-          <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+        <section className="relative isolate overflow-hidden bg-[radial-gradient(circle_at_12%_15%,rgba(212,175,55,.20),transparent_28%),radial-gradient(circle_at_90%_85%,rgba(59,130,246,.22),transparent_30%),linear-gradient(130deg,#061226,#102a56_58%,#07152e)] text-white">
+          <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full border border-amber-200/10" />
+          <div className="pointer-events-none absolute -left-10 top-24 h-44 w-44 rounded-full border border-amber-200/10" />
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 md:grid-cols-[1.35fr,.65fr] md:px-8 md:py-20">
             <span className="inline-flex rounded-full border border-amber-300/30 bg-amber-300/10 px-4 py-2 text-sm font-black text-amber-200">HELM Legal Consultancy</span>
             <h1 className="mt-6 max-w-5xl text-4xl font-black leading-tight md:text-6xl">استشارات قانونية في الإمارات: المطالبات والعقود وتنفيذ الأحكام</h1>
             <p className="mt-6 max-w-4xl text-lg font-medium leading-9 text-blue-100">HELM Legal — أحمد حلمي للاستشارات القانونية. تعرّف على الخدمات القانونية والمستندات اللازمة للمطالبات المالية والعقود والتنفيذ وقضايا العمل في الإمارات، واقرأ أدلة عملية تستند إلى المصادر الرسمية، مع بوابة مستقلة للموكلين.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="/legal-services-uae" className="rounded-2xl bg-amber-300 px-5 py-3.5 text-sm font-black text-slate-950">تعرف على الخدمات القانونية</a>
-              <a href="/uae-legal-guides" className="rounded-2xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-black text-white">الأدلة القانونية في الإمارات</a>
-              <Link to="/portal" className="rounded-2xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-black text-white">دخول بوابة الموكلين</Link>
+              <a href="/legal-services-uae" className="rounded-xl bg-amber-300 px-5 py-3.5 text-sm font-black text-slate-950 shadow-lg shadow-amber-950/20 transition hover:-translate-y-0.5 hover:bg-amber-200">استكشف الخدمات القانونية</a>
+              <a href="/uae-legal-guides" className="rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-black text-white transition hover:bg-white/10">تصفح الأدلة القانونية</a>
+              <Link to="/portal" className="rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-black text-white transition hover:bg-white/10">دخول بوابة الموكلين</Link>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs font-bold text-blue-100/75">
+              <span>محتوى قانوني منظم</span><span>مصادر رسمية</span><span>خصوصية الملفات</span>
             </div>
           </div>
+          <aside className="rounded-[28px] border border-white/15 bg-white/[.07] p-6 shadow-2xl backdrop-blur-md md:p-7">
+            <p className="text-xs font-black tracking-[.18em] text-amber-200">HELM LEGAL DESK</p>
+            <h2 className="mt-4 text-2xl font-black leading-relaxed">ابدأ من السؤال القانوني الصحيح</h2>
+            <p className="mt-3 text-sm leading-7 text-blue-100/85">رتّب الوقائع والمستندات أولًا، ثم تعرّف على المسار القانوني والإجرائي المرتبط بموضوعك.</p>
+            <div className="mt-6 grid gap-2">
+              <Link to="/PublicLegalLibrary" className="flex items-center justify-between rounded-xl bg-white px-4 py-3 text-sm font-black text-blue-950">المكتبة القانونية <BookOpen className="h-4 w-4" /></Link>
+              <Link to="/contact" className="flex items-center justify-between rounded-xl border border-white/15 px-4 py-3 text-sm font-black text-white">التواصل مع المكتب <Mail className="h-4 w-4" /></Link>
+            </div>
+          </aside>
+        </div>
         </section>
 
         <TrustStrip />
         <AdSenseDisplayUnit />
 
-        <section className="mx-auto max-w-7xl px-4 py-12 md:px-8" aria-labelledby="search-intent-paths">
+        <section className="mx-auto max-w-7xl px-4 py-16 md:px-8" aria-labelledby="search-intent-paths">
           <div className="max-w-4xl">
             <p className="text-sm font-black text-amber-700">اختر موضوعك القانوني</p>
             <h2 id="search-intent-paths" className="mt-2 text-3xl font-black">ما الإجراء الذي تبحث عنه في الإمارات؟</h2>
             <p className="mt-4 text-base leading-8 text-slate-600">انتقل مباشرة إلى الشرح المرتبط بمشكلتك. الأوصاف معلومات عامة، ويحتاج اختيار الإجراء المناسب إلى مراجعة المستندات والجهة المختصة.</p>
           </div>
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               ['/uae-financial-claim-route', 'المطالبة المالية في الإمارات', 'كيف تختار بين الدعوى وأمر الأداء والتنفيذ بناءً على السند؟'],
               ['/payment-order-uae', 'أمر الأداء وشروطه', 'المستندات والتكليف بالوفاء وكيفية تقييم الطريق الإجرائي.'],
@@ -282,7 +304,7 @@ export function PublicHome() {
               ['/legal-consultant-dubai', 'استشارات قانونية في دبي', 'تقييم العقود والمطالبات والملفات المدنية والتجارية في دبي.'],
               ['/legal-consultant-ajman', 'استشارات قانونية في عجمان', 'مراجعة المطالبات المالية والتنفيذ والتسويات والأقساط.'],
             ].map(([href, title, summary]) => (
-              <a key={href} href={href} className="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-amber-400 hover:shadow-md">
+              <a key={href} href={href} className="group block rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_8px_28px_rgba(15,23,42,.04)] transition duration-200 hover:-translate-y-1 hover:border-amber-400 hover:shadow-xl">
                 <h3 className="font-black text-blue-950">{title}</h3>
                 <p className="mt-2 text-sm leading-7 text-slate-600">{summary}</p>
                 <span className="mt-3 inline-block text-sm font-black text-amber-800">فتح الدليل ←</span>
@@ -352,10 +374,14 @@ function InfoPage({ eyebrow, title, description, path, children }) {
     <div dir="rtl" className="min-h-screen bg-slate-50 text-slate-950">
       <PublicMeta title={title} description={description} path={path} />
       <PublicHeader />
-      <main className="mx-auto max-w-4xl px-4 py-12 md:px-8 md:py-16">
-        <p className="text-sm font-black text-amber-700">{eyebrow}</p>
-        <h1 className="mt-2 text-4xl font-black leading-tight">{title}</h1>
-        <div className="mt-8 space-y-6 rounded-3xl border border-slate-200 bg-white p-6 text-base font-medium leading-8 text-slate-700 shadow-sm md:p-8">{children}</div>
+      <main className="mx-auto max-w-5xl px-4 py-10 md:px-8 md:py-16">
+        <section className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#07162f,#173b70)] px-6 py-9 text-white shadow-xl md:px-10 md:py-12">
+          <div className="absolute -left-12 -top-16 h-48 w-48 rounded-full border border-amber-200/15" />
+          <p className="relative text-sm font-black text-amber-200">{eyebrow}</p>
+          <h1 className="relative mt-3 text-3xl font-black leading-tight md:text-5xl">{title}</h1>
+          <p className="relative mt-4 max-w-3xl text-sm leading-8 text-blue-100 md:text-base">{description}</p>
+        </section>
+        <div className="mt-7 space-y-6 rounded-[26px] border border-slate-200 bg-white p-6 text-base font-medium leading-8 text-slate-700 shadow-[0_12px_40px_rgba(15,23,42,.05)] md:p-9">{children}</div>
       </main>
       <PublicFooter />
     </div>
@@ -389,7 +415,20 @@ export function AboutPage() {
 }
 
 export function ContactPage() {
-  return <InfoPage eyebrow="التواصل" title="تواصل مع HELM Legal" description="طرق التواصل والوصول إلى المكتبة القانونية العامة وبوابة الموكلين الآمنة في HELM Legal." path="/contact"><p>للاستفسارات العامة، ابدأ من القنوات الرسمية للمكتب أو من بوابة الموكلين إذا كان لديك حساب وملف قائم.</p><div className="grid gap-3 sm:grid-cols-2"><Link to="/portal" className="flex items-center gap-3 rounded-2xl border border-slate-200 p-4 font-black text-blue-950"><LockKeyhole className="h-5 w-5" /> دخول بوابة الموكلين</Link><Link to="/PublicLegalLibrary" className="flex items-center gap-3 rounded-2xl border border-slate-200 p-4 font-black text-blue-950"><BookOpen className="h-5 w-5" /> المكتبة القانونية العامة</Link></div><p>لا ترسل كلمات مرور أو بيانات مصرفية أو مستندات سرية عبر نماذج أو قنوات عامة. الملفات الخاصة تُرفع فقط من خلال المسار الآمن المعتمد.</p></InfoPage>
+  return <InfoPage eyebrow="قنوات المكتب" title="تواصل مع HELM Legal" description="للاستفسارات العامة والتواصل المهني، استخدم بيانات الاتصال أدناه. أما الملفات القائمة والمستندات الخاصة فتدار من خلال بوابة الموكلين." path="/contact">
+    <section className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
+      <p className="text-sm font-black text-amber-900">البريد الإلكتروني الرسمي للتواصل</p>
+      <a href="mailto:ahmedhelmy200@gmail.com" dir="ltr" className="mt-3 inline-flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-base font-black text-blue-950 shadow-sm ring-1 ring-amber-200 transition hover:-translate-y-0.5 hover:shadow-md">
+        <Mail className="h-5 w-5 text-amber-700" /> AHMEDHELMY200@GMAIL.COM
+      </a>
+      <p className="mt-3 text-sm leading-7 text-slate-600">يرجى توضيح موضوع الاستفسار ووسيلة الرد المناسبة، وعدم تضمين كلمات المرور أو البيانات المصرفية أو المستندات السرية في المراسلات العامة.</p>
+    </section>
+    <div className="grid gap-3 sm:grid-cols-2">
+      <Link to="/portal" className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 font-black text-blue-950 transition hover:border-amber-400"><LockKeyhole className="h-5 w-5" /> دخول بوابة الموكلين</Link>
+      <Link to="/PublicLegalLibrary" className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 font-black text-blue-950 transition hover:border-amber-400"><BookOpen className="h-5 w-5" /> المكتبة القانونية العامة</Link>
+    </div>
+    <p className="text-sm text-slate-500">لأمن الملفات، تُرفع المستندات الخاصة من خلال المسار الآمن داخل البوابة فقط.</p>
+  </InfoPage>
 }
 
 export function PrivacyPage() {

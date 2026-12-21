@@ -261,7 +261,8 @@ export function PublicHome() {
         <section className="relative isolate overflow-hidden bg-[radial-gradient(circle_at_12%_15%,rgba(212,175,55,.20),transparent_28%),radial-gradient(circle_at_90%_85%,rgba(59,130,246,.22),transparent_30%),linear-gradient(130deg,#061226,#102a56_58%,#07152e)] text-white">
           <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full border border-amber-200/10" />
           <div className="pointer-events-none absolute -left-10 top-24 h-44 w-44 rounded-full border border-amber-200/10" />
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 md:grid-cols-[1.35fr,.65fr] md:px-8 md:py-20">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 md:grid-cols-[1.35fr_0.65fr] md:px-8 md:py-20">
+            <div>
             <span className="inline-flex rounded-full border border-amber-300/30 bg-amber-300/10 px-4 py-2 text-sm font-black text-amber-200">HELM Legal Consultancy</span>
             <h1 className="mt-6 max-w-5xl text-4xl font-black leading-tight md:text-6xl">استشارات قانونية في الإمارات: المطالبات والعقود وتنفيذ الأحكام</h1>
             <p className="mt-6 max-w-4xl text-lg font-medium leading-9 text-blue-100">HELM Legal — أحمد حلمي للاستشارات القانونية. تعرّف على الخدمات القانونية والمستندات اللازمة للمطالبات المالية والعقود والتنفيذ وقضايا العمل في الإمارات، واقرأ أدلة عملية تستند إلى المصادر الرسمية، مع بوابة مستقلة للموكلين.</p>
@@ -273,7 +274,7 @@ export function PublicHome() {
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs font-bold text-blue-100/75">
               <span>محتوى قانوني منظم</span><span>مصادر رسمية</span><span>خصوصية الملفات</span>
             </div>
-          </div>
+            </div>
           <aside className="rounded-[28px] border border-white/15 bg-white/[.07] p-6 shadow-2xl backdrop-blur-md md:p-7">
             <p className="text-xs font-black tracking-[.18em] text-amber-200">HELM LEGAL DESK</p>
             <h2 className="mt-4 text-2xl font-black leading-relaxed">ابدأ من السؤال القانوني الصحيح</h2>

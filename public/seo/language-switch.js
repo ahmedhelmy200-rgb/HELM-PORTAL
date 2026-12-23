@@ -35,6 +35,15 @@
   english.style.cssText = 'color:white;padding:6px;border:1px solid #e8d4a9;border-radius:6px'
   bar.append(label, arabic, english)
   const render = () => {
+    const footerNav = document.querySelector('.footer nav')
+    if (footerNav && !footerNav.querySelector('a[href^="mailto:"]')) {
+      const email = document.createElement('a')
+      email.href = 'mailto:ahmedhelmy200@gmail.com'
+      email.dir = 'ltr'
+      email.textContent = 'ahmedhelmy200@gmail.com'
+      email.style.cssText = 'color:#f2d7a6;margin-inline:10px'
+      footerNav.appendChild(email)
+    }
     if (document.querySelector('.helm-languages')) return
     const header = document.querySelector('.top .wrap')
     if (header) header.appendChild(bar)

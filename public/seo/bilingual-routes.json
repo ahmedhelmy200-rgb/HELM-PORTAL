@@ -1,5 +1,5 @@
 {
-  "version": "2026-10-24",
+  "version": "2026-12-23",
   "description": "Verified editorial Arabic/English equivalents only. Do not invent alternate URLs for untranslated pages.",
   "pairs": {
     "/": "/en",
@@ -93,6 +93,7 @@
     "/criminal-pardon-uae": "/en/criminal-pardon-uae",
     "/criminal-case-status-uae": "/en/criminal-case-status-uae",
     "/criminal-travel-ban-uae": "/en/criminal-travel-ban-uae",
-    "/egypt-uae-criminal-case-help": "/en/egypt-uae-criminal-case-help"
+    "/egypt-uae-criminal-case-help": "/en/egypt-uae-criminal-case-help",
+    "/disclaimer": "/en/disclaimer"
   }
 }

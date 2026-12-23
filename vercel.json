@@ -1,5 +1,17 @@
 {
   "framework": "vite",
+  "redirects": [
+    {
+      "source": "/ar",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/legal-services-uae",
@@ -736,6 +748,14 @@
     {
       "source": "/en/egypt-uae-criminal-case-help",
       "destination": "/seo/en-egypt-uae-criminal-case-help.html"
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/seo/disclaimer.html"
+    },
+    {
+      "source": "/en/disclaimer",
+      "destination": "/seo/en-disclaimer.html"
     },
     {
       "source": "/(.*)",

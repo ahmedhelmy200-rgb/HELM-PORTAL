@@ -197,9 +197,8 @@ export default function PublicLegalLibrary() {
             </div>
           )}
         </section>
-        {filtered.length > 6 && <PublicLibraryAdUnits />}
         {filtered.length > 6 && (
-          <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-label="بقية الموضوعات القانونية">
+          <section className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-label="بقية الموضوعات القانونية">
             {filtered.slice(6).map((item, index) => <LibraryCard key={item.id} item={item} index={index + 6} />)}
           </section>
         )}

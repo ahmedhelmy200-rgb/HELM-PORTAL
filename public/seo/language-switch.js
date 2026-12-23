@@ -52,6 +52,7 @@
         [base + '/terms', isEnglish ? 'Terms' : 'الشروط'],
         [base + '/disclaimer', isEnglish ? 'Disclaimer' : 'إخلاء المسؤولية'],
         [base + '/editorial-policy', isEnglish ? 'Editorial policy' : 'سياسة التحرير'],
+        ['https://ahmed-helmy-legal-bowy.vercel.app/index.html', isEnglish ? 'Office Website' : 'موقع المكتب'],
       ]
       for (const [href, text] of links) {
         if (!footerNav.querySelector('a[href="' + href + '"]')) {

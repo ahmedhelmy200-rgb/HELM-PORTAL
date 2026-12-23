@@ -80,6 +80,69 @@
         footerNav.appendChild(phone)
       }
     }
+
+    // Professional social icon bar (navy/gold) + floating WhatsApp button.
+    if (!document.querySelector('.helm-social-style')) {
+      const style = document.createElement('style')
+      style.className = 'helm-social-style'
+      style.textContent =
+        '.helm-social{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:18px 0 6px;padding:0}' +
+        '.helm-social a{width:42px;height:42px;border:1px solid #d5b36c;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#f2d7a6;background:rgba(255,255,255,.06);text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease}' +
+        '.helm-social a:hover,.helm-social a:focus-visible{background:#d5b36c;color:#173458;transform:translateY(-2px)}' +
+        '.helm-social svg{width:20px;height:20px}' +
+        '.helm-social-label{display:block;text-align:center;color:#f2d7a6;font-size:14px;margin-top:14px}' +
+        '.helm-wa-float{position:fixed;bottom:18px;inset-inline-start:18px;width:54px;height:54px;border-radius:50%;background:#173458;border:2px solid #d5b36c;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:999;text-decoration:none;transition:transform .2s ease,background .2s ease}' +
+        '.helm-wa-float:hover,.helm-wa-float:focus-visible{transform:scale(1.07);background:#1f4470}' +
+        '.helm-wa-float svg{width:27px;height:27px}' +
+        '@media (max-width:640px){.helm-social a{width:40px;height:40px}.helm-wa-float{width:50px;height:50px;bottom:14px;inset-inline-start:14px}}'
+      document.head.appendChild(style)
+    }
+    const svgIcon = (inner) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>'
+    const icons = {
+      facebook: svgIcon('<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>'),
+      instagram: svgIcon('<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>'),
+      whatsapp: svgIcon('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>'),
+      mail: svgIcon('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>'),
+      phone: svgIcon('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>'),
+      globe: svgIcon('<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'),
+    }
+    const socialLinks = [
+      ['https://www.facebook.com/HELMYLAW200', icons.facebook, isEnglish ? 'Facebook' : 'فيسبوك'],
+      ['https://www.instagram.com/ahmedhelmy200', icons.instagram, isEnglish ? 'Instagram' : 'إنستجرام'],
+      ['https://wa.me/971542190900', icons.whatsapp, isEnglish ? 'WhatsApp' : 'واتساب'],
+      ['mailto:ahmedhelmy200@gmail.com', icons.mail, isEnglish ? 'Email' : 'البريد الإلكتروني'],
+      ['tel:+971542190900', icons.phone, isEnglish ? 'Phone' : 'الهاتف'],
+      ['https://ahmed-helmy-legal-bowy.vercel.app/index.html', icons.globe, isEnglish ? 'Office Website' : 'موقع المكتب'],
+    ]
+    if (footer && !footer.querySelector('.helm-social')) {
+      const label = document.createElement('span')
+      label.className = 'helm-social-label'
+      label.textContent = isEnglish ? 'Follow and contact us' : 'تابعنا وتواصل معنا'
+      const bar2 = document.createElement('nav')
+      bar2.className = 'helm-social'
+      bar2.setAttribute('aria-label', isEnglish ? 'Social and contact links' : 'روابط التواصل الاجتماعي')
+      for (const [href, icon, name] of socialLinks) {
+        const a = document.createElement('a')
+        a.href = href
+        a.innerHTML = icon
+        a.setAttribute('aria-label', name)
+        a.title = name
+        if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener noreferrer' }
+        bar2.appendChild(a)
+      }
+      footer.append(label, bar2)
+    }
+    if (!document.querySelector('.helm-wa-float')) {
+      const wa = document.createElement('a')
+      wa.className = 'helm-wa-float'
+      wa.href = 'https://wa.me/971542190900'
+      wa.target = '_blank'
+      wa.rel = 'noopener noreferrer'
+      wa.setAttribute('aria-label', isEnglish ? 'Chat on WhatsApp' : 'تواصل عبر واتساب')
+      wa.title = isEnglish ? 'WhatsApp' : 'واتساب'
+      wa.innerHTML = icons.whatsapp
+      document.body.appendChild(wa)
+    }
     if (document.querySelector('.helm-languages')) return
     const header = document.querySelector('.top .wrap')
     if (header) header.appendChild(bar)

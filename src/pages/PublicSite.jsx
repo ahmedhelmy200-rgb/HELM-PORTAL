@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { BookOpen, Briefcase, FileText, Gavel, Landmark, LockKeyhole, Mail, Scale, ShieldCheck } from 'lucide-react'
+import { BookOpen, Briefcase, Facebook, FileText, Gavel, Globe, Instagram, Landmark, LockKeyhole, Mail, MessageCircle, Phone, Scale, ShieldCheck } from 'lucide-react'
 import OfficeBrandMark from '@/components/helm/OfficeBrandMark'
 import { useAuth } from '@/lib/AuthContext'
 
@@ -110,8 +110,52 @@ function PublicHeader() {
   )
 }
 
+const SOCIAL_LINKS = [
+  { href: 'https://www.facebook.com/HELMYLAW200', label: 'فيسبوك', Icon: Facebook, external: true },
+  { href: 'https://www.instagram.com/ahmedhelmy200', label: 'إنستجرام', Icon: Instagram, external: true },
+  { href: 'https://wa.me/971542190900', label: 'واتساب', Icon: MessageCircle, external: true },
+  { href: 'mailto:ahmedhelmy200@gmail.com', label: 'البريد الإلكتروني', Icon: Mail, external: false },
+  { href: 'tel:+971542190900', label: 'الهاتف', Icon: Phone, external: false },
+  { href: 'https://ahmed-helmy-legal-bowy.vercel.app/index.html', label: 'موقع المكتب', Icon: Globe, external: true },
+]
+
+function SocialIconBar() {
+  return (
+    <nav className="mt-4 flex flex-wrap items-center gap-2.5" aria-label="روابط التواصل الاجتماعي">
+      {SOCIAL_LINKS.map(({ href, label, Icon, external }) => (
+        <a
+          key={href}
+          href={href}
+          aria-label={label}
+          title={label}
+          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-amber-400/70 bg-white/5 text-amber-200 transition hover:-translate-y-0.5 hover:bg-amber-400 hover:text-[#07162f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+        >
+          <Icon className="h-5 w-5" aria-hidden="true" />
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+function FloatingWhatsApp() {
+  return (
+    <a
+      href="https://wa.me/971542190900"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="تواصل عبر واتساب"
+      title="واتساب"
+      className="fixed bottom-4 start-4 z-50 inline-flex h-[52px] w-[52px] items-center justify-center rounded-full border-2 border-amber-400 bg-[#173458] text-white shadow-lg shadow-black/30 transition hover:scale-105 hover:bg-[#1f4470] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 md:bottom-5 md:start-5"
+    >
+      <MessageCircle className="h-6 w-6" aria-hidden="true" />
+    </a>
+  )
+}
+
 function PublicFooter() {
   return (
+    <>
     <footer className="mt-14 border-t-4 border-amber-400 bg-[#07162f] text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-9 px-4 py-12 md:grid-cols-[1.35fr,1fr,1fr,1.15fr] md:px-8">
         <div>
@@ -125,6 +169,7 @@ function PublicFooter() {
             <a href="/legal-services-uae">الاستشارات القانونية في الإمارات</a>
             <a href="/legal-consultant-uae-locations">الخدمات حسب الإمارة</a>
             <Link to="/contact">تواصل معنا</Link>
+            <a href="https://ahmed-helmy-legal-bowy.vercel.app/index.html" target="_blank" rel="noopener noreferrer">موقع المكتب</a>
             <Link to="/editorial-policy">سياسة التحرير والمراجعة</Link>
           </div>
         </div>
@@ -142,10 +187,14 @@ function PublicFooter() {
             <Mail className="h-4 w-4" /> AHMEDHELMY200@GMAIL.COM
           </a>
           <p className="mt-3 text-xs leading-6 text-slate-400">للاستفسارات العامة. يرجى عدم إرسال مستندات سرية أو بيانات حساسة عبر البريد العام.</p>
+          <p className="mt-4 text-sm font-black text-white">تابعنا وتواصل معنا</p>
+          <SocialIconBar />
         </div>
       </div>
       <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-slate-400">© 2026 HELM Legal Consultancy — جميع الحقوق محفوظة — دولة الإمارات العربية المتحدة</div>
     </footer>
+    <FloatingWhatsApp />
+    </>
   )
 }
 

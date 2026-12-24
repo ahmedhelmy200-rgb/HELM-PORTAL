@@ -760,6 +760,150 @@
     {
       "source": "/(.*)",
       "destination": "/"
+    },
+    {
+      "source": "/breach-of-trust-uae",
+      "destination": "/seo/breach-of-trust-uae.html"
+    },
+    {
+      "source": "/en/breach-of-trust-uae",
+      "destination": "/seo/en-breach-of-trust-uae.html"
+    },
+    {
+      "source": "/theft-uae",
+      "destination": "/seo/theft-uae.html"
+    },
+    {
+      "source": "/en/theft-uae",
+      "destination": "/seo/en-theft-uae.html"
+    },
+    {
+      "source": "/misappropriation-uae",
+      "destination": "/seo/misappropriation-uae.html"
+    },
+    {
+      "source": "/en/misappropriation-uae",
+      "destination": "/seo/en-misappropriation-uae.html"
+    },
+    {
+      "source": "/fraud-uae",
+      "destination": "/seo/fraud-uae.html"
+    },
+    {
+      "source": "/en/fraud-uae",
+      "destination": "/seo/en-fraud-uae.html"
+    },
+    {
+      "source": "/bounced-cheque-uae",
+      "destination": "/seo/bounced-cheque-uae.html"
+    },
+    {
+      "source": "/en/bounced-cheque-uae",
+      "destination": "/seo/en-bounced-cheque-uae.html"
+    },
+    {
+      "source": "/forgery-uae",
+      "destination": "/seo/forgery-uae.html"
+    },
+    {
+      "source": "/en/forgery-uae",
+      "destination": "/seo/en-forgery-uae.html"
+    },
+    {
+      "source": "/cyber-insult-defamation-uae",
+      "destination": "/seo/cyber-insult-defamation-uae.html"
+    },
+    {
+      "source": "/en/cyber-insult-defamation-uae",
+      "destination": "/seo/en-cyber-insult-defamation-uae.html"
+    },
+    {
+      "source": "/assault-bodily-harm-uae",
+      "destination": "/seo/assault-bodily-harm-uae.html"
+    },
+    {
+      "source": "/en/assault-bodily-harm-uae",
+      "destination": "/seo/en-assault-bodily-harm-uae.html"
+    },
+    {
+      "source": "/threat-extortion-uae",
+      "destination": "/seo/threat-extortion-uae.html"
+    },
+    {
+      "source": "/en/threat-extortion-uae",
+      "destination": "/seo/en-threat-extortion-uae.html"
+    },
+    {
+      "source": "/money-laundering-awareness-uae",
+      "destination": "/seo/money-laundering-awareness-uae.html"
+    },
+    {
+      "source": "/en/money-laundering-awareness-uae",
+      "destination": "/seo/en-money-laundering-awareness-uae.html"
+    },
+    {
+      "source": "/drugs-offences-awareness-uae",
+      "destination": "/seo/drugs-offences-awareness-uae.html"
+    },
+    {
+      "source": "/en/drugs-offences-awareness-uae",
+      "destination": "/seo/en-drugs-offences-awareness-uae.html"
+    },
+    {
+      "source": "/drink-driving-traffic-crimes-uae",
+      "destination": "/seo/drink-driving-traffic-crimes-uae.html"
+    },
+    {
+      "source": "/en/drink-driving-traffic-crimes-uae",
+      "destination": "/seo/en-drink-driving-traffic-crimes-uae.html"
+    },
+    {
+      "source": "/end-of-service-calculation-uae",
+      "destination": "/seo/end-of-service-calculation-uae.html"
+    },
+    {
+      "source": "/en/end-of-service-calculation-uae",
+      "destination": "/seo/en-end-of-service-calculation-uae.html"
+    },
+    {
+      "source": "/tenancy-deposit-refund-uae",
+      "destination": "/seo/tenancy-deposit-refund-uae.html"
+    },
+    {
+      "source": "/en/tenancy-deposit-refund-uae",
+      "destination": "/seo/en-tenancy-deposit-refund-uae.html"
+    },
+    {
+      "source": "/child-custody-visitation-uae",
+      "destination": "/seo/child-custody-visitation-uae.html"
+    },
+    {
+      "source": "/en/child-custody-visitation-uae",
+      "destination": "/seo/en-child-custody-visitation-uae.html"
+    },
+    {
+      "source": "/mainland-vs-freezone-company-uae",
+      "destination": "/seo/mainland-vs-freezone-company-uae.html"
+    },
+    {
+      "source": "/en/mainland-vs-freezone-company-uae",
+      "destination": "/seo/en-mainland-vs-freezone-company-uae.html"
+    },
+    {
+      "source": "/consumer-refund-rights-uae",
+      "destination": "/seo/consumer-refund-rights-uae.html"
+    },
+    {
+      "source": "/en/consumer-refund-rights-uae",
+      "destination": "/seo/en-consumer-refund-rights-uae.html"
+    },
+    {
+      "source": "/personal-data-privacy-uae",
+      "destination": "/seo/personal-data-privacy-uae.html"
+    },
+    {
+      "source": "/en/personal-data-privacy-uae",
+      "destination": "/seo/en-personal-data-privacy-uae.html"
     }
   ],
   "headers": [

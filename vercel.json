@@ -758,10 +758,6 @@
       "destination": "/seo/en-disclaimer.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/"
-    },
-    {
       "source": "/breach-of-trust-uae",
       "destination": "/seo/breach-of-trust-uae.html"
     },
@@ -904,6 +900,10 @@
     {
       "source": "/en/personal-data-privacy-uae",
       "destination": "/seo/en-personal-data-privacy-uae.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/"
     }
   ],
   "headers": [

@@ -100,6 +100,7 @@ function PublicHeader() {
           <Link className="rounded-xl px-3 py-2 hover:bg-slate-100" to="/about">عن المكتب</Link>
           <a className="rounded-xl px-3 py-2 hover:bg-slate-100" href="/legal-services-uae">الاستشارات القانونية</a>
           <Link className="rounded-xl px-3 py-2 hover:bg-slate-100" to="/PublicLegalLibrary">المكتبة القانونية</Link>
+          <a className="rounded-xl px-3 py-2 hover:bg-slate-100" href="/branches">الفروع</a>
           <Link className="rounded-xl px-3 py-2 hover:bg-slate-100" to="/contact">تواصل</Link>
           <a href="/en" lang="en" dir="ltr" className="rounded-xl border border-amber-400 px-3 py-2 font-black text-blue-950 hover:bg-amber-50">English</a>
           <Link className="rounded-xl bg-slate-950 px-4 py-2.5 text-white" to="/portal">دخول البوابة</Link>
@@ -168,6 +169,7 @@ function PublicFooter() {
             <Link to="/about">عن المكتب</Link>
             <a href="/legal-services-uae">الاستشارات القانونية في الإمارات</a>
             <a href="/legal-consultant-uae-locations">الخدمات حسب الإمارة</a>
+            <a href="/branches">الفروع والعناوين</a>
             <Link to="/contact">تواصل معنا</Link>
             <a href="https://ahmed-helmy-legal-bowy.vercel.app/index.html" target="_blank" rel="noopener noreferrer">موقع المكتب</a>
             <Link to="/editorial-policy">سياسة التحرير والمراجعة</Link>
@@ -187,6 +189,8 @@ function PublicFooter() {
             <Mail className="h-4 w-4" /> AHMEDHELMY200@GMAIL.COM
           </a>
           <p className="mt-3 text-xs leading-6 text-slate-400">للاستفسارات العامة. يرجى عدم إرسال مستندات سرية أو بيانات حساسة عبر البريد العام.</p>
+          <p className="mt-3 text-sm leading-7"><a href="/branches" className="font-black text-amber-200">فروعنا:</a> دبي — ديرة، شارع المطينة، بناية اللولو سنتر، مكتب رقم 302 · عجمان — الرميلة 1، شارع أبو عبيدة بن الجراح 35، كورنيش عجمان، مكتب 806 · العين · مدينة السادات، مصر</p>
+          <a href="tel:+971542190900" dir="ltr" className="mt-2 inline-block text-sm font-bold text-amber-200">+971 54 219 0900</a>
           <p className="mt-4 text-sm font-black text-white">تابعنا وتواصل معنا</p>
           <SocialIconBar />
         </div>

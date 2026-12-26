@@ -902,6 +902,14 @@
       "destination": "/seo/en-personal-data-privacy-uae.html"
     },
     {
+      "source": "/branches",
+      "destination": "/seo/branches.html"
+    },
+    {
+      "source": "/en/branches",
+      "destination": "/seo/en-branches.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }

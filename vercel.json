@@ -910,6 +910,22 @@
       "destination": "/seo/en-branches.html"
     },
     {
+      "source": "/dubai-branch",
+      "destination": "/seo/dubai-branch.html"
+    },
+    {
+      "source": "/en/dubai-branch",
+      "destination": "/seo/en-dubai-branch.html"
+    },
+    {
+      "source": "/ajman-branch",
+      "destination": "/seo/ajman-branch.html"
+    },
+    {
+      "source": "/en/ajman-branch",
+      "destination": "/seo/en-ajman-branch.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }

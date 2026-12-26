@@ -114,7 +114,7 @@ function PublicHeader() {
 const SOCIAL_LINKS = [
   { href: 'https://www.facebook.com/HELMYLAW200', label: 'فيسبوك', Icon: Facebook, external: true },
   { href: 'https://www.instagram.com/ahmedhelmy200', label: 'إنستجرام', Icon: Instagram, external: true },
-  { href: 'https://wa.me/971542190900', label: 'واتساب', Icon: MessageCircle, external: true },
+  { href: 'https://wa.me/971542190900?text=' + encodeURIComponent('السلام عليكم، أرغب في حجز استشارة. موضوع الاستفسار باختصار: '), label: 'واتساب', Icon: MessageCircle, external: true },
   { href: 'mailto:ahmedhelmy200@gmail.com', label: 'البريد الإلكتروني', Icon: Mail, external: false },
   { href: 'tel:+971542190900', label: 'الهاتف', Icon: Phone, external: false },
   { href: 'https://ahmed-helmy-legal-bowy.vercel.app/index.html', label: 'موقع المكتب', Icon: Globe, external: true },
@@ -142,10 +142,10 @@ function SocialIconBar() {
 function FloatingWhatsApp() {
   return (
     <a
-      href="https://wa.me/971542190900"
+      href={'https://wa.me/971542190900?text=' + encodeURIComponent('السلام عليكم، أرغب في حجز استشارة. موضوع الاستفسار باختصار: ')}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="تواصل عبر واتساب"
+      aria-label="احجز استشارة عبر واتساب"
       title="واتساب"
       className="fixed bottom-4 start-4 z-50 inline-flex h-[52px] w-[52px] items-center justify-center rounded-full border-2 border-amber-400 bg-[#173458] text-white shadow-lg shadow-black/30 transition hover:scale-105 hover:bg-[#1f4470] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 md:bottom-5 md:start-5"
     >
@@ -189,7 +189,8 @@ function PublicFooter() {
             <Mail className="h-4 w-4" /> AHMEDHELMY200@GMAIL.COM
           </a>
           <p className="mt-3 text-xs leading-6 text-slate-400">للاستفسارات العامة. يرجى عدم إرسال مستندات سرية أو بيانات حساسة عبر البريد العام.</p>
-          <p className="mt-3 text-sm leading-7"><a href="/branches" className="font-black text-amber-200">فروعنا:</a> دبي — ديرة، شارع المطينة، بناية اللولو سنتر، مكتب رقم 302 · عجمان — الرميلة 1، شارع أبو عبيدة بن الجراح 35، كورنيش عجمان، مكتب 806 · العين · مدينة السادات، مصر</p>
+          <p className="mt-3 text-sm leading-7"><a href="/branches" className="font-black text-amber-200">فروعنا:</a> <a href="/dubai-branch" className="font-bold text-amber-100 underline-offset-4 hover:underline">دبي — ديرة، شارع المطينة، بناية اللولو سنتر، مكتب رقم 302</a> · <a href="/ajman-branch" className="font-bold text-amber-100 underline-offset-4 hover:underline">عجمان — الرميلة 1، شارع أبو عبيدة بن الجراح 35، كورنيش عجمان، مكتب 806</a> · العين · مدينة السادات، مصر</p>
+          <a href="https://g.page/r/CeEN9HXppzSBEAI/review" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-bold text-amber-200 underline-offset-4 hover:underline">قيّم تجربتك كما كانت على Google</a>
           <a href="tel:+971542190900" dir="ltr" className="mt-2 inline-block text-sm font-bold text-amber-200">+971 54 219 0900</a>
           <p className="mt-4 text-sm font-black text-white">تابعنا وتواصل معنا</p>
           <SocialIconBar />

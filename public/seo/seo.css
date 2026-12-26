@@ -95,3 +95,10 @@ a:focus-visible,.btn:focus-visible{outline:3px solid #c18a28;outline-offset:3px;
 .hero{border-bottom:3px solid #d5b36c}
 .article h2{color:#102b50}
 .side a:hover,.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Branch pages + CTA + skip link (2026-12-27) */
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.skip-link{position:absolute;z-index:200;top:-150px;inset-inline-start:16px;padding:12px 18px;border-radius:8px;background:#fff;color:#0b2444;font-weight:900}
+.skip-link:focus{top:10px;right:auto!important;left:auto}
+@media(max-width:640px){.cta-row .btn{flex:1 1 100%}}

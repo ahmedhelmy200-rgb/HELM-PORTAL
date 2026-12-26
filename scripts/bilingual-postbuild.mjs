@@ -34,6 +34,29 @@ for (const file of files) {
   } else {
     unpaired++
   }
+
+  // Social metadata: fill missing Open Graph / Twitter tags from title,
+  // description and canonical so every public page shares correctly.
+  const escAttr = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+  const title = html.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim()
+  const description = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1]
+  const isEn = /<html[^>]*\blang=["']en/i.test(html)
+  if (title && canonical) {
+    const social = []
+    const add = (present, tag) => { if (!present) social.push(tag) }
+    add(/property=["']og:type["']/i.test(html), '<meta property="og:type" content="website">')
+    add(/property=["']og:site_name["']/i.test(html), '<meta property="og:site_name" content="HELM Legal">')
+    add(/property=["']og:locale["']/i.test(html), '<meta property="og:locale" content="' + (isEn ? 'en_US' : 'ar_AE') + '">')
+    add(/property=["']og:title["']/i.test(html), '<meta property="og:title" content="' + escAttr(title) + '">')
+    add(/property=["']og:url["']/i.test(html), '<meta property="og:url" content="' + escAttr(canonical) + '">')
+    if (description) add(/property=["']og:description["']/i.test(html), '<meta property="og:description" content="' + escAttr(description) + '">')
+    add(/property=["']og:image["']/i.test(html), '<meta property="og:image" content="' + site + '/icon-512.png">')
+    add(/name=["']twitter:card["']/i.test(html), '<meta name="twitter:card" content="summary_large_image">')
+    add(/name=["']twitter:title["']/i.test(html), '<meta name="twitter:title" content="' + escAttr(title) + '">')
+    if (description) add(/name=["']twitter:description["']/i.test(html), '<meta name="twitter:description" content="' + escAttr(description) + '">')
+    add(/name=["']twitter:image["']/i.test(html), '<meta name="twitter:image" content="' + site + '/icon-512.png">')
+    if (social.length) html = html.replace('</head>', social.join('\n') + '\n</head>')
+  }
   if (!html.includes('src="/seo/language-switch.js"')) {
     html = html.replace('</head>', '<script defer src="/seo/language-switch.js"></script>\n</head>')
   }

@@ -926,6 +926,14 @@
       "destination": "/seo/en-ajman-branch.html"
     },
     {
+      "source": "/e-invoicing-uae",
+      "destination": "/seo/e-invoicing-uae.html"
+    },
+    {
+      "source": "/en/e-invoicing-uae",
+      "destination": "/seo/en-e-invoicing-uae.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }

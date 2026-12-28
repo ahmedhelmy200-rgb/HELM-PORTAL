@@ -101,7 +101,8 @@ const labels = {
   "editorial-policy": "Editorial and legal review policy",
   "whatsapp-bank-transfer-evidence-uae": "WhatsApp and bank transfer evidence",
   "uae-financial-claim-route": "Choosing a UAE financial claim route",
-  "uae-contract-breach-evidence": "Proving contractual breaches"
+  "uae-contract-breach-evidence": "Proving contractual breaches",
+  "e-invoicing-uae": "Mandatory e-invoicing in the UAE: deadlines and penalties"
 }
 const entries = [...sitemap.matchAll(/<loc>https:\/\/helm-protal\.vercel\.app([^<]*)<\/loc>/g)]
   .map((match) => match[1])

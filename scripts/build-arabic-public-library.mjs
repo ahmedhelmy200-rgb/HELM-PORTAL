@@ -42,6 +42,7 @@ const guideLinks = {
   'mainland-vs-freezone-company-uae': ['/mainland-vs-freezone-company-uae', 'قراءة الدليل الكامل'],
   'consumer-refund-rights-uae': ['/consumer-refund-rights-uae', 'قراءة الدليل الكامل'],
   'personal-data-privacy-uae': ['/personal-data-privacy-uae', 'قراءة الدليل الكامل'],
+  'e-invoicing-uae': ['/e-invoicing-uae', 'قراءة الدليل الكامل'],
   'uae-urgent-files': ['/uae-legal-guides', 'استعراض الأدلة القانونية'],
 }
 const categories = [...new Set(PUBLIC_LEGAL_LIBRARY.map((item) => item.category))]

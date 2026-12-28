@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-27",
+  "version": "2026-12-28",
   "description": "Verified editorial Arabic/English equivalents only. Do not invent alternate URLs for untranslated pages.",
   "pairs": {
     "/": "/en",
@@ -115,6 +115,7 @@
     "/personal-data-privacy-uae": "/en/personal-data-privacy-uae",
     "/branches": "/en/branches",
     "/dubai-branch": "/en/dubai-branch",
-    "/ajman-branch": "/en/ajman-branch"
+    "/ajman-branch": "/en/ajman-branch",
+    "/e-invoicing-uae": "/en/e-invoicing-uae"
   }
 }
